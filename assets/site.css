@@ -239,5 +239,16 @@ html:not(.js) [data-in]{opacity:1;transform:none}
 }
 @media (max-width:900px){.hero h1{font-size:clamp(44px,14vw,72px)}}
 .mbr{display:none}@media (max-width:900px){.mbr{display:inline}}
+/* Free preview and Maintain tiers (buyer panel, 2026-11-28) */
+.preview{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:center;background:var(--ink);color:#f3eee4;border-radius:18px;padding:34px;margin-top:40px}
+.preview .mono{color:#ff8a6a}.preview h3{font:400 clamp(28px,3vw,40px)/1.05 var(--disp);margin:10px 0 14px;color:#f3eee4}
+.preview p{color:#d9d0c2;font-size:16px;margin:0 0 12px;max-width:62ch}.preview b{color:#f3eee4}
+.preview .btn{width:100%;justify-content:center;background:var(--lime);color:#fffdf8}.preview .safe{font-size:14px;color:#a99f90;margin:14px 0 0}
+.prices li.pick{font-weight:600}.prices li b{font-weight:600}
+#tiers .prices{margin-top:30px}
+.prices .spot.hot{background:var(--ink);color:#f3eee4;border:0;box-shadow:0 0 0 6px rgba(216,64,31,.12)}
+.prices .spot.hot li{color:#f3eee4;border-color:#3a342c}.prices .spot.hot ul{border-color:#3a342c}.prices .spot.hot .per{color:#a99f90}.prices .spot.hot .tier{color:#ff8a6a}
+.incl{color:var(--mute);font-size:15px;max-width:70ch;margin:18px 0 0}
+@media (max-width:900px){.preview{grid-template-columns:1fr;padding:26px;gap:18px}}
 
 .trades{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.trades a{text-decoration:none;font:400 clamp(22px,2.2vw,30px)/1 var(--disp);padding:14px 22px;border:1px solid var(--ink);border-radius:999px;transition:background .25s,color .25s}.trades a:hover{background:var(--ink);color:#f3eee4}

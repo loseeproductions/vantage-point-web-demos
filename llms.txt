@@ -19,11 +19,19 @@ produced which job.
 - **Website rebuild, from $1,500 one time.** Built to record where every lead came from. The
   campaign is carried from the ad through to the form. The phone number is tracked. Booking
   and quote requests log a source.
-- **Data audit, $1,500 to $3,000 one time.** From one export, with no logins and no account
+- **Free preview, before any price.** The owner sends one export of leads and jobs and gets back
+  one real number from it, free. If they have an agency, that number sits next to what the
+  agency's report says for the same 90 days. Agencies usually count leads; we count paid jobs.
+  Two different measures, side by side. No logins, no account access, and the data stays theirs.
+- **Data audit, $1,500 one time for a single location, $3,000 for multi-location.** From one export, with no logins and no account
   access: who has gone quiet at 12, 18 and 24 months, which quotes were sent and never followed
   up, who actually sends referrals, seasonal booking patterns, geographic clustering, who was
   never asked for a review, and what is duplicated or blank.
-- **Monthly upkeep, $799 to $1,500 per month.** We maintain the tracking, watch for silent
+- **Monthly upkeep, three tiers.** Connected $799/mo (1 location, up to 3 data sources, automatic
+  exports). Connected Plus $1,099/mo (up to 2 locations, up to 6 sources, or any weekly manual
+  export). Multi-location $1,500/mo (3+ locations or 7+ sources; beyond that, a custom quote).
+  Every tier includes a weekly call list, a monthly report, a quarterly plan and ad oversight;
+  the client owns every account; never priced as a percent of ad spend. We maintain the tracking, watch for silent
   failures, reconcile against the client's own books, and deliver three decisions a month with
   a dollar figure attached to each. Cancel any time.
 
