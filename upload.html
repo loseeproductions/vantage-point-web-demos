@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Secure upload | Vantage Point Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3eee4;--card:#fffdf8;--line:#d9cfbd;--ink:#16130f;--mute:#6b6257;--red:#d8401f;--ok:#1f6b45;--okbg:#e8f1ea;--bad:#9b2c1c;--badbg:#f8e6e1;
+--disp:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font:400 20px/1 var(--disp)}
+.brand i{width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg);display:block}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lock{display:flex;align-items:center;gap:8px}
+.lock svg{width:13px;height:13px}
+main{padding:44px 0 56px}
+h1{font:400 clamp(38px,6vw,56px)/1.04 var(--disp);letter-spacing:-.015em;margin:10px 0 14px}
+.lede{max-width:60ch;color:#3a342c;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.drop{padding:34px 24px;text-align:center;border:1.5px dashed #b9ad97;border-radius:14px;background:var(--card);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--red);background:#fff7f1}
+.drop p{margin:0}
+.drop .big{font:400 26px/1.2 var(--disp);margin-bottom:6px}
+.drop .or{color:var(--mute);font-size:15px;margin-bottom:16px}
+.btn{appearance:none;border:0;cursor:pointer;background:var(--red);color:#fffdf8;font:600 15px/1 var(--sans);padding:14px 22px;border-radius:10px}
+.btn:hover{box-shadow:0 0 0 5px rgba(216,64,31,.15)}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid #16130f;outline-offset:2px}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.quiet:hover{background:#efe8da}
+.btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.hint{font-size:14px;color:var(--mute);margin-top:14px !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fn{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs{font:400 13.5px/1.3 var(--mono);color:var(--mute)}
+.st{font:500 12.5px/1 var(--mono);letter-spacing:.04em;padding:7px 10px;border-radius:999px;background:#efe8da;color:var(--mute);white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}
+.st.bad{background:var(--badbg);color:var(--bad)}
+.why{grid-column:1/-1;font-size:14.5px;color:var(--bad);margin:0}
+.bar{grid-column:1/-1;height:3px;border-radius:3px;background:#e7dfd0;overflow:hidden}
+.bar i{display:block;height:100%;width:35%;background:var(--red);border-radius:3px;animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%;opacity:.5}}
+.done{display:none;margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--okbg);color:#174f33;border:1px solid #c6dccd}
+.done.show{display:block}
+.note{margin-top:26px;padding:20px}
+.note label{display:block;font-weight:600;margin-bottom:4px}
+.note small{display:block;color:var(--mute);font-size:14.5px;margin-bottom:10px}
+textarea{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border:1px solid #b9ad97;border-radius:10px;background:#fff;font:400 16px/1.5 var(--sans);color:var(--ink)}
+.note .row{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.note .msg{font-size:14.5px;color:var(--ok)}
+.note .msg.bad{color:var(--bad)}
+aside .card{padding:22px}
+aside .card + .card{margin-top:18px}
+aside h2{font:400 24px/1.15 var(--disp);margin:6px 0 12px}
+aside ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+aside li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45}
+aside li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;background:var(--red);border-radius:2px;transform:rotate(45deg)}
+aside li span{color:var(--mute)}
+.plain li:before{background:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--ink)}
+.gate{display:none;max-width:60ch}
+.gate h1{margin-top:0}
+body.wait .ready,body.dead .ready{display:none}
+body.wait .gate.w,body.dead .gate.d{display:block}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:30px 0 40px}.wrap{padding:0 16px}.drop{padding:28px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><i aria-hidden="true"></i>Vantage Point</div>
+  <div class="mono lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.6" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Secure upload</div>
+</div></header>
+
+<main><div class="wrap">
+  <div class="gate w" role="status"><p class="mono">Opening your link</p></div>
+  <div class="gate d">
+    <h1>This upload link is not active</h1>
+    <p id="deadwhy">It may have expired, or part of the address may be missing. Open it again from our email, making sure the whole link is copied.</p>
+    <p>If it still does not open, write to <a href="mailto:info@vantagepointwebdesign.us">info@vantagepointwebdesign.us</a> or call (714) 470-3891 and we will send a new one.</p>
+  </div>
+  <div class="ready">
+  <div class="mono" id="forwho">Private link</div>
+  <h1>Send your files</h1>
+  <p class="lede">Add the files from your kickoff checklist below. They travel over an encrypted connection into a private folder that only Vantage Point can open. Please do not email customer lists as attachments.</p>
+
+  <div class="grid">
+    <section aria-label="Upload">
+      <div class="drop" id="drop">
+        <p class="big">Drop files here</p>
+        <p class="or">or pick them from your computer</p>
+        <button class="btn" id="pick" type="button">Choose files</button>
+        <input class="sr" id="file" type="file" multiple tabindex="-1" aria-hidden="true">
+        <p class="hint" id="hint">CSV, Excel, PDF, Word, images or ZIP. Up to 10 MB each.</p>
+      </div>
+
+      <ul id="list" aria-live="polite" aria-label="Files you have sent"></ul>
+      <div class="done" id="done" role="status"></div>
+
+      <div class="card note">
+        <label for="note">Anything we should know?</label>
+        <small>Optional. For example, which system an export came from or what a column means.</small>
+        <textarea id="note" maxlength="4000"></textarea>
+        <div class="row"><button class="btn quiet" id="sendnote" type="button">Send note</button><span class="msg" id="notemsg" role="status"></span></div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <div class="mono">From your kickoff checklist</div>
+        <h2>What to send</h2>
+        <ul>
+          <li>Jobs or invoices, January 2025 to today <span>with customer name, phone, email, date and amount</span></li>
+          <li>Quotes or estimates for the same period <span>with the outcome if you track it</span></li>
+          <li>Your full customer list <span>with last purchase date if you have it</span></li>
+          <li>A fresh lead export <span>from your provider's lead system</span></li>
+          <li>Your website provider agreement and latest invoice</li>
+          <li>Your call tracking invoice <span>if it is billed separately</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="mono">What happens next</div>
+        <h2>Where your files go</h2>
+        <ul class="plain">
+          <li>Each file is checked on arrival to confirm it matches what left your computer.</li>
+          <li>We work from totals. We never contact your customers.</li>
+          <li>Customer records are deleted within 30 days of the end of our work, as our agreement says.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <div>Vantage Point Web Design &middot; <a href="mailto:info@vantagepointwebdesign.us">info@vantagepointwebdesign.us</a> &middot; (714) 470-3891</div>
+  <div id="until"></div>
+</div></footer>
+
+<script>
+var BOOT = null;
+var EXEC = 'https://script.google.com/macros/s/AKfycbyuMGG02RdZdjPiEbzpolc-9De_HDwDw1ONpgo7i0-a57i9PemsA8jg5TZ5DMZdskfUtQ/exec';
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = $('drop'), input = $('file'), list = $('list'), done = $('done');
+  var queue = [], busy = false, okCount = 0;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function greet() {
+    $('forwho').textContent = 'Private link for ' + BOOT.n;
+    if (/^\d{8}$/.test(BOOT.x)) {
+      $('until').textContent = 'This link works until ' + MONTHS[Number(BOOT.x.slice(4, 6)) - 1] + ' ' + Number(BOOT.x.slice(6, 8)) + ', ' + BOOT.x.slice(0, 4) + '.';
+    }
+    document.body.className = '';
+  }
+
+  // Two ways to reach the server. Served by Google, the page uses Google's own bridge.
+  // Served from our site, it posts straight to the web app with no cookies, which is
+  // what keeps a browser signed in to several Google accounts from breaking it.
+  var bridge = !!(window.google && google.script && google.script.run);
+  function rpc(fn, payload) {
+    if (bridge) {
+      return new Promise(function (res, rej) {
+        google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](payload);
+      });
+    }
+    return fetch(EXEC, {
+      method: 'POST', credentials: 'omit', redirect: 'follow', cache: 'no-store',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({op: fn, o: payload})
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http');
+      return r.json();
+    });
+  }
+
+  function size(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.max(1, Math.round(n / 1024)) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+  function ext(name) { var i = name.lastIndexOf('.'); return i > 0 ? name.slice(i + 1).toLowerCase() : ''; }
+
+  function row(file) {
+    var li = document.createElement('li');
+    var left = document.createElement('div');
+    var fn = document.createElement('div'); fn.className = 'fn'; fn.textContent = file.name;
+    var fs = document.createElement('div'); fs.className = 'fs'; fs.textContent = size(file.size);
+    left.appendChild(fn); left.appendChild(fs);
+    var st = document.createElement('span'); st.className = 'st'; st.textContent = 'Waiting';
+    li.appendChild(left); li.appendChild(st);
+    list.appendChild(li);
+    return {
+      li: li,
+      set: function (text, cls) { st.textContent = text; st.className = 'st' + (cls ? ' ' + cls : ''); },
+      bar: function (on) {
+        var b = li.querySelector('.bar');
+        if (on && !b) { b = document.createElement('div'); b.className = 'bar'; b.appendChild(document.createElement('i')); li.appendChild(b); }
+        if (!on && b) li.removeChild(b);
+      },
+      why: function (text) { var p = document.createElement('p'); p.className = 'why'; p.textContent = text; li.appendChild(p); }
+    };
+  }
+
+  function read(file, how) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(new Error('read')); };
+      r[how](file);
+    });
+  }
+  function sha256(buf) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('This browser cannot check files before sending. Please try Chrome, Edge, Safari or Firefox.'));
+    return crypto.subtle.digest('SHA-256', buf).then(function (d) {
+      var b = new Uint8Array(d), s = '';
+      for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+      return s;
+    });
+  }
+  function once(payload) { return rpc('upload', payload); }
+  function held(payload) {
+    var ask = {c: payload.c, x: payload.x, s: payload.s, n: payload.n, name: payload.name, sha: payload.sha};
+    return rpc('have', ask).then(function (r) { return !!(r && r.ok && r.held); }, function () { return false; });
+  }
+  function pause(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // Some networks drop the answer to a large upload while the server is still saving it.
+  // So when no answer comes, keep asking the server whether it has the file (a tiny
+  // question) for a while, and only send again if it never turns up. The server never
+  // stores the same file twice.
+  var POLLS = [3000, 4000, 5000, 6000, 8000, 10000];
+  function waitHeld(payload, i) {
+    i = i || 0;
+    if (i >= POLLS.length) return Promise.resolve(false);
+    return pause(POLLS[i]).then(function () { return held(payload); }).then(function (yes) {
+      return yes ? true : waitHeld(payload, i + 1);
+    });
+  }
+  function call(payload, attempt) {
+    attempt = attempt || 0;
+    return once(payload).catch(function () {
+      return waitHeld(payload).then(function (yes) {
+        if (yes) return {ok: true, sha256: payload.sha};
+        if (attempt >= 1) throw new Error('read');
+        return call(payload, attempt + 1);
+      });
+    });
+  }
+
+  function send(file) {
+    var sha = '';
+    return read(file, 'readAsArrayBuffer').then(function (buf) {
+      return sha256(buf);
+    }).then(function (h) {
+      sha = h;
+      return read(file, 'readAsDataURL');
+    }).then(function (url) {
+      var b64 = String(url).slice(String(url).indexOf(',') + 1);
+      return call({c: BOOT.c, x: BOOT.x, s: BOOT.s, n: BOOT.n, name: file.name, type: file.type || '', b64: b64, sha: sha});
+    }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Something went wrong. Please try again.');
+      if (sha !== r.sha256) throw new Error('The file changed on the way here. Please send it again.');
+      return r;
+    });
+  }
+
+  function next() {
+    if (busy) return;
+    var job = queue.shift();
+    if (!job) { summary(); return; }
+    busy = true;
+    job.ui.set('Sending'); job.ui.bar(true);
+    send(job.file).then(function () {
+      okCount++;
+      job.ui.bar(false); job.ui.set('Received', 'ok');
+    }, function (e) {
+      job.ui.bar(false); job.ui.set('Not sent', 'bad');
+      var m = (e && e.message) || '';
+      job.ui.why(m && m.length < 200 && m !== 'read' ? m : 'This file could not be sent. Check your connection and try again, or email us.');
+    }).then(function () { busy = false; next(); });
+  }
+
+  function summary() {
+    if (!okCount) { done.className = 'done'; return; }
+    done.textContent = 'We have ' + okCount + (okCount === 1 ? ' file' : ' files') + ' from you. You can add more now, come back to this link later, or close this page.';
+    done.className = 'done show';
+  }
+
+  function add(files) {
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i], ui = row(f);
+      if (BOOT.ext.indexOf(ext(f.name)) < 0) { ui.set('Not sent', 'bad'); ui.why('That file type is not accepted. Send CSV, Excel, PDF, Word, image or ZIP files.'); continue; }
+      if (f.size > BOOT.max) { ui.set('Not sent', 'bad'); ui.why('That file is over 10 MB. Email us and we will arrange another way.'); continue; }
+      if (!f.size) { ui.set('Not sent', 'bad'); ui.why('That file is empty.'); continue; }
+      queue.push({file: f, ui: ui});
+    }
+    next();
+  }
+
+  $('pick').addEventListener('click', function () { input.click(); });
+  input.addEventListener('change', function () { add(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) add(e.dataTransfer.files); });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+  window.addEventListener('beforeunload', function (e) { if (busy || queue.length) { e.preventDefault(); e.returnValue = ''; } });
+
+  $('sendnote').addEventListener('click', function () {
+    var box = $('note'), msg = $('notemsg'), btn = $('sendnote');
+    var text = box.value.trim();
+    if (!text) { msg.className = 'msg bad'; msg.textContent = 'Type a note first.'; return; }
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending';
+    var file = new File([text + '\n'], 'note.txt', {type: 'text/plain'});
+    send(file).then(function () {
+      box.value = ''; msg.className = 'msg'; msg.textContent = 'Note received.';
+    }, function (e) {
+      msg.className = 'msg bad'; msg.textContent = (e && e.message && e.message.length < 200) ? e.message : 'The note could not be sent. Please try again.';
+    }).then(function () { btn.disabled = false; });
+  });
+
+  // Start. Google fills BOOT in when it serves the page. On our own site the link's
+  // details come from the address and the server confirms them before anything shows.
+  if (BOOT) { greet(); return; }
+  document.body.className = 'wait';
+  var q = {};
+  (location.search.replace(/^\?/, '') || location.hash.replace(/^#/, '')).split('&').forEach(function (kv) {
+    var i = kv.indexOf('=');
+    if (i > 0) { try { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+  });
+  var tries = 0;
+  (function check() {
+    rpc('check', {c: q.f, x: q.x, s: q.s, n: q.n}).then(function (r) {
+      if (r && r.ok) { BOOT = {c: q.f, x: q.x, s: q.s, n: q.n, max: r.max, ext: r.ext}; greet(); }
+      else document.body.className = 'dead';
+    }, function () {
+      if (++tries < 3) { setTimeout(check, 2500); return; }
+      $('deadwhy').textContent = 'We could not reach the upload service just now. Check your connection and reload this page.';
+      document.querySelector('.gate.d h1').textContent = 'This page could not connect';
+      document.body.className = 'dead';
+    });
+  })();
+})();
+</script>
+</body>
+</html>
